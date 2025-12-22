@@ -1,0 +1,48 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="128" cy="128" r="120" fill="#1ABC9C"/>
+  
+  <!-- Inner Light Circle -->
+  <circle cx="128" cy="128" r="110" fill="#D5F4E6"/>
+  
+  <!-- Brain/Mind Symbol -->
+  <g transform="translate(128, 90)">
+    <!-- Left side of brain -->
+    <circle cx="-25" cy="-5" r="16" fill="#0F7860"/>
+    <circle cx="-40" cy="5" r="10" fill="#0F7860"/>
+    <circle cx="-35" cy="25" r="8" fill="#0F7860"/>
+    
+    <!-- Center of brain -->
+    <circle cx="0" cy="0" r="18" fill="#16A085"/>
+    
+    <!-- Right side of brain -->
+    <circle cx="25" cy="-5" r="16" fill="#0F7860"/>
+    <circle cx="40" cy="5" r="10" fill="#0F7860"/>
+    <circle cx="35" cy="25" r="8" fill="#0F7860"/>
+    
+    <!-- Brain stem -->
+    <rect x="-8" y="25" width="16" height="20" rx="8" fill="#148F77"/>
+  </g>
+  
+  <!-- Upward Arrow representing Growth -->
+  <g transform="translate(128, 140)">
+    <!-- Arrow shaft -->
+    <rect x="-6" y="-25" width="12" height="35" rx="6" fill="#1ABC9C"/>
+    
+    <!-- Arrow head -->
+    <polygon points="0,-35 -18,-10 -8,-10 -8,10 8,10 8,-10 18,-10" fill="#1ABC9C"/>
+  </g>
+  
+  <!-- Stars representing achievement/progression -->
+  <g fill="#F39C12">
+    <!-- Top left star -->
+    <circle cx="60" cy="50" r="6"/>
+    
+    <!-- Top right star -->
+    <circle cx="196" cy="50" r="6"/>
+    
+    <!-- Bottom stars -->
+    <circle cx="45" cy="210" r="5"/>
+    <circle cx="211" cy="210" r="5"/>
+  </g>
+</svg>
