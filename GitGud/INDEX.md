@@ -278,9 +278,9 @@ A: No, data is stored locally. You can export/import JSON files.
 ## 📝 Version Info
 
 - **App Name**: GitGud
-- **Version**: 1.0.0
+- **Version**: 1.2.0
 - **Status**: Complete & Ready
-- **Last Updated**: December 21, 2025
+- **Last Updated**: December 30, 2025
 
 ## 🚀 What's Next?
 

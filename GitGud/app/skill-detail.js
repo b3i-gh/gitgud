@@ -19,6 +19,7 @@ export default function SkillDetailScreen() {
   const { skills, completeSession, getSkillProgress, deleteSkill } =
     useSkills();
   const [skill, setSkill] = useState(null);
+  const [isSessionActive, setIsSessionActive] = useState(false);
   const isDeleting = useRef(false);
 
   useEffect(() => {
@@ -218,10 +219,15 @@ export default function SkillDetailScreen() {
 
         {/* Timer Section */}
         <View style={styles.timerSection}>
-          <Text style={styles.timerTitle}>Start a Training Session</Text>
+          <Text style={styles.timerTitle}>
+            {isSessionActive
+              ? "Session in Progress"
+              : "Start a Training Session"}
+          </Text>
           <Timer
             duration={skill.sessionDuration * 60}
             onComplete={handleSessionComplete}
+            onSessionStateChange={setIsSessionActive}
           />
         </View>
 

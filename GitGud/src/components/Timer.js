@@ -1,31 +1,29 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
+import backgroundTimer from "../utils/backgroundTimer";
 
-export default function Timer({ duration, onComplete }) {
+export default function Timer({ duration, onComplete, onSessionStateChange }) {
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
   const [isSessionStarted, setIsSessionStarted] = useState(false);
+  const completedRef = useRef(false);
 
+  // Cleanup on unmount
   useEffect(() => {
-    let interval;
+    return () => {
+      if (backgroundTimer.isActive()) {
+        backgroundTimer.stop();
+      }
+    };
+  }, []);
 
-    if (isRunning && timeLeft > 0) {
-      interval = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            setIsRunning(false);
-            setIsSessionStarted(false);
-            onComplete();
-            return duration;
-          }
-          return prev - 1;
-        });
-      }, 1000);
+  // Update time left display when timer ticks
+  useEffect(() => {
+    if (!isSessionStarted) {
+      setTimeLeft(duration);
     }
-
-    return () => clearInterval(interval);
-  }, [isRunning, timeLeft, duration, onComplete]);
+  }, [duration, isSessionStarted]);
 
   const formatTime = (seconds) => {
     const hours = Math.floor(seconds / 3600);
@@ -42,14 +40,51 @@ export default function Timer({ duration, onComplete }) {
       .padStart(2, "0")}`;
   };
 
-  const handleStartSession = () => {
+  const handleStartSession = async () => {
+    completedRef.current = false;
     setIsSessionStarted(true);
     setTimeLeft(duration);
     setIsRunning(true);
+
+    // Notify parent that session has started
+    if (onSessionStateChange) {
+      onSessionStateChange(true);
+    }
+
+    // Start background timer
+    await backgroundTimer.start(
+      duration,
+      () => {
+        // On complete callback
+        if (!completedRef.current) {
+          completedRef.current = true;
+          setIsRunning(false);
+          setIsSessionStarted(false);
+          setTimeLeft(duration);
+
+          // Notify parent that session has ended
+          if (onSessionStateChange) {
+            onSessionStateChange(false);
+          }
+
+          onComplete();
+        }
+      },
+      (currentTimeLeft) => {
+        // On tick callback - update UI
+        setTimeLeft(currentTimeLeft);
+      }
+    );
   };
 
   const handlePause = () => {
-    setIsRunning(!isRunning);
+    if (isRunning) {
+      backgroundTimer.pause();
+      setIsRunning(false);
+    } else {
+      backgroundTimer.resume();
+      setIsRunning(true);
+    }
   };
 
   const handleStop = () => {
@@ -60,10 +95,15 @@ export default function Timer({ duration, onComplete }) {
         { text: "Cancel", onPress: () => {} },
         {
           text: "Stop",
-          onPress: () => {
+          onPress: async () => {
+            await backgroundTimer.stop();
             setIsSessionStarted(false);
             setIsRunning(false);
             setTimeLeft(duration);
+            // Notify parent that session has stopped
+            if (onSessionStateChange) {
+              onSessionStateChange(false);
+            }
           },
           style: "destructive",
         },
@@ -72,6 +112,19 @@ export default function Timer({ duration, onComplete }) {
   };
 
   const progressPercentage = ((duration - timeLeft) / duration) * 100;
+
+  // Calculate text color that contrasts with background
+  // As progress increases (background gets darker), text gets lighter
+  const getTextColor = (progress) => {
+    // At 0% progress: dark text (#7f8c8d)
+    // At 100% progress: white text (#ffffff)
+    const darkness = Math.floor(progress * 1.28); // 0-255 scale
+    const lightness = 127 + darkness; // Start at 127 (gray) and go to 255 (white)
+    const hex = lightness.toString(16).padStart(2, "0");
+    return `#${hex}${hex}${hex}`;
+  };
+
+  const progressLabelColor = getTextColor(progressPercentage);
 
   return (
     <View style={styles.container}>
@@ -101,7 +154,9 @@ export default function Timer({ duration, onComplete }) {
             />
             <View style={styles.timerContent}>
               <Text style={styles.timeText}>{formatTime(timeLeft)}</Text>
-              <Text style={styles.progressLabel}>
+              <Text
+                style={[styles.progressLabel, { color: progressLabelColor }]}
+              >
                 {Math.round(progressPercentage)}% Complete
               </Text>
             </View>

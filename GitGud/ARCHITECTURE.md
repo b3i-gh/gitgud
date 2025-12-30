@@ -349,7 +349,7 @@ Request file system access
     ↓
 Create JSON file
 {
-  "version": "1.0",
+  "version": "1.2",
   "exportDate": "2024-12-21...",
   "skills": [...]
 }

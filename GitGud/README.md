@@ -97,7 +97,7 @@ npm start
 
 ```json
 {
-  "version": "1.0",
+  "version": "1.2",
   "exportDate": "2024-12-21T12:00:00.000Z",
   "skills": [
     {

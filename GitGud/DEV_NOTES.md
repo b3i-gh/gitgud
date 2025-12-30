@@ -272,7 +272,22 @@ For issues or questions:
 
 ## Version History
 
-### v1.0.0 (Current)
+### v1.2.0 (Current)
+
+- Added background timer with notifications
+- Timer continues running when screen is off
+- Timer continues when app is in background
+- Persistent notification shows countdown progress
+- Completion notifications
+- Android permissions for foreground service and wake lock
+- iOS background modes support
+
+### v1.1.0
+
+- Previous stable release
+- Core features and functionality
+
+### v1.0.0
 
 - Initial release
 - All core features implemented
