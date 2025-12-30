@@ -37,7 +37,7 @@
         {
           "icon": "./assets/images/icon.png",
           "color": "#1ABC9C",
-          "sounds": ["./assets/sounds/ding.mp3"]
+          "sounds": ["./assets/sounds/success.mp3"]
         }
       ],
       [
