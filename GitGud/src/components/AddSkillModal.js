@@ -9,6 +9,7 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useSkills } from "../context/SkillContext";
@@ -107,91 +108,99 @@ export default function AddSkillModal({ visible, onClose }) {
               </TouchableOpacity>
             </View>
 
-            {/* Form */}
-            <View style={styles.form}>
-              {/* Skill Name */}
-              <View style={styles.formGroup}>
-                <Text style={styles.label}>Skill Name *</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="e.g., React Native"
-                  placeholderTextColor="#bdc3c7"
-                  value={skillName}
-                  onChangeText={setSkillName}
-                  editable={!loading}
-                />
-              </View>
-
-              {/* Session Duration */}
-              <View style={styles.formGroup}>
-                <Text style={styles.label}>Session Duration (minutes) *</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="e.g., 30"
-                  placeholderTextColor="#bdc3c7"
-                  value={sessionDuration}
-                  onChangeText={setSessionDuration}
-                  keyboardType="number-pad"
-                  editable={!loading}
-                />
-              </View>
-
-              {/* Required Sessions */}
-              <View style={styles.formGroup}>
-                <Text style={styles.label}>
-                  Required Sessions to Complete *
-                </Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="e.g., 20"
-                  placeholderTextColor="#bdc3c7"
-                  value={requiredSessions}
-                  onChangeText={setRequiredSessions}
-                  keyboardType="number-pad"
-                  editable={!loading}
-                />
-              </View>
-
-              {/* Category Selection */}
-              <View style={styles.formGroup}>
-                <Text style={styles.label}>Skill Category</Text>
-                <View style={styles.categoryGrid}>
-                  {SKILL_CATEGORIES.map((category) => (
-                    <TouchableOpacity
-                      key={category.id}
-                      style={[
-                        styles.categoryButton,
-                        selectedCategory === category.id &&
-                          styles.categoryButtonSelected,
-                      ]}
-                      onPress={() => setSelectedCategory(category.id)}
-                      disabled={loading}
-                    >
-                      <MaterialIcons
-                        name={category.icon}
-                        size={24}
-                        color={
-                          selectedCategory === category.id
-                            ? category.color
-                            : "#7f8c8d"
-                        }
-                      />
-                      <Text
-                        style={[
-                          styles.categoryButtonText,
-                          selectedCategory === category.id &&
-                            styles.categoryButtonTextSelected,
-                        ]}
-                      >
-                        {category.label}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
+            {/* Scrollable Form */}
+            <ScrollView
+              style={styles.scrollView}
+              contentContainerStyle={styles.scrollContent}
+              showsVerticalScrollIndicator={true}
+            >
+              <View style={styles.form}>
+                {/* Skill Name */}
+                <View style={styles.formGroup}>
+                  <Text style={styles.label}>Skill Name *</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., React Native"
+                    placeholderTextColor="#bdc3c7"
+                    value={skillName}
+                    onChangeText={setSkillName}
+                    editable={!loading}
+                  />
                 </View>
-              </View>
 
-              <Text style={styles.requiredNote}>* All fields are required</Text>
-            </View>
+                {/* Session Duration */}
+                <View style={styles.formGroup}>
+                  <Text style={styles.label}>Session Duration (minutes) *</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., 30"
+                    placeholderTextColor="#bdc3c7"
+                    value={sessionDuration}
+                    onChangeText={setSessionDuration}
+                    keyboardType="number-pad"
+                    editable={!loading}
+                  />
+                </View>
+
+                {/* Required Sessions */}
+                <View style={styles.formGroup}>
+                  <Text style={styles.label}>
+                    Required Sessions to Complete *
+                  </Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., 20"
+                    placeholderTextColor="#bdc3c7"
+                    value={requiredSessions}
+                    onChangeText={setRequiredSessions}
+                    keyboardType="number-pad"
+                    editable={!loading}
+                  />
+                </View>
+
+                {/* Category Selection */}
+                <View style={styles.formGroup}>
+                  <Text style={styles.label}>Skill Category</Text>
+                  <View style={styles.categoryGrid}>
+                    {SKILL_CATEGORIES.map((category) => (
+                      <TouchableOpacity
+                        key={category.id}
+                        style={[
+                          styles.categoryButton,
+                          selectedCategory === category.id &&
+                            styles.categoryButtonSelected,
+                        ]}
+                        onPress={() => setSelectedCategory(category.id)}
+                        disabled={loading}
+                      >
+                        <MaterialIcons
+                          name={category.icon}
+                          size={24}
+                          color={
+                            selectedCategory === category.id
+                              ? category.color
+                              : "#7f8c8d"
+                          }
+                        />
+                        <Text
+                          style={[
+                            styles.categoryButtonText,
+                            selectedCategory === category.id &&
+                              styles.categoryButtonTextSelected,
+                          ]}
+                        >
+                          {category.label}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+
+                <Text style={styles.requiredNote}>
+                  * All fields are required
+                </Text>
+              </View>
+            </ScrollView>
 
             {/* Buttons */}
             <View style={styles.buttonContainer}>
@@ -238,7 +247,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 20,
-    paddingBottom: 20,
+    paddingBottom: 16,
+    //maxHeight: "100%",
   },
   header: {
     flexDirection: "row",
@@ -253,6 +263,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "700",
     color: "#0F7860",
+  },
+  scrollView: {
+    maxHeight: "90%",
+  
+  },
+  scrollContent: {
+    flexGrow: 1,
   },
   form: {
     paddingHorizontal: 16,
@@ -286,12 +303,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 12,
     paddingHorizontal: 16,
-    paddingTop: 8,
+    paddingTop: 16,
   },
   button: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 8,    
     justifyContent: "center",
     alignItems: "center",
   },

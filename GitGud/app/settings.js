@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: 16,
     gap: 24,
-    paddingBottom: 32,
+    paddingBottom: 20,
   },
   section: {
     gap: 12,
