@@ -22,7 +22,7 @@ export default function SettingsScreen() {
     setLoading(true);
     try {
       const dataToExport = {
-        version: "1.2.0",
+        version: "1.2.2",
         exportDate: new Date().toISOString(),
         skills: skills,
       };
@@ -240,7 +240,7 @@ export default function SettingsScreen() {
 
         {/* Version Info */}
         <View style={styles.versionContainer}>
-          <Text style={styles.versionText}>GitGud v1.2.0</Text>
+          <Text style={styles.versionText}>GitGud v1.2.2</Text>
           <Text style={styles.versionSubtext}>
             Keep improving, one skill at a time
           </Text>

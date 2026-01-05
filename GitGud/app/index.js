@@ -15,6 +15,7 @@ import { useRouter, useFocusEffect } from "expo-router";
 import { useSkills } from "../src/context/SkillContext";
 import SkillCard from "../src/components/SkillCard";
 import AddSkillModal from "../src/components/AddSkillModal";
+import MonthlyRecap from "../src/components/MonthlyRecap";
 import { MaterialIcons } from "@expo/vector-icons";
 
 export default function HomeScreen() {
@@ -77,6 +78,7 @@ export default function HomeScreen() {
         renderItem={renderSkill}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContainer}
+        ListHeaderComponent={<MonthlyRecap skills={skills} />}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>

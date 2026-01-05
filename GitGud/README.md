@@ -7,10 +7,13 @@ A React Native mobile app built with Expo for tracking your skill development jo
 - 📚 **Skill Management**: Add skills with custom session durations and required session counts
 - ⏱️ **Session Timer**: Track training sessions with an interactive timer
 - 📊 **Progress Tracking**: Visual progress bars showing your learning journey
+- � **Monthly Activity Recap**: GitHub-style visualization of your last 30 days of sessions
+- 📈 **Session History**: Complete tracking of all completed sessions with timestamps
 - 💾 **Data Persistence**: Automatic saving with AsyncStorage
 - 📤 **Export/Import**: Backup and restore your skills as JSON
 - 🎯 **Smart Organization**: Completed skills automatically move to the end of the list
 - 📱 **Responsive Design**: Beautiful UI optimized for mobile devices
+- 🎨 **Category Colors**: Visual distinction with color-coded skill categories
 
 ## Project Structure
 
@@ -25,12 +28,14 @@ GitGud/
 │   ├── components/
 │   │   ├── SkillCard.js    # Individual skill card component
 │   │   ├── AddSkillModal.js # Modal for adding new skills
+│   │   ├── MonthlyRecap.js # 30-day activity visualization
 │   │   └── Timer.js        # Session timer component
 │   ├── context/
 │   │   └── SkillContext.js # Global state management with AsyncStorage
 │   └── utils/
 │       ├── helpers.js      # Utility functions
 │       └── dataSchema.js   # Data validation and schema
+├── sample-skills-data.json # Sample data for testing import
 └── package.json
 ```
 
@@ -97,8 +102,8 @@ npm start
 
 ```json
 {
-  "version": "1.2",
-  "exportDate": "2024-12-21T12:00:00.000Z",
+  "version": "1.3",
+  "exportDate": "2026-01-05T12:00:00.000Z",
   "skills": [
     {
       "id": "1234567890",
@@ -108,7 +113,14 @@ npm start
       "completedSessions": 5,
       "createdDate": "2024-12-21T12:00:00.000Z",
       "lastSessionDate": "2024-12-21T14:30:00.000Z",
-      "completed": false
+      "completed": false,
+      "category": "study",
+      "sessionHistory": [
+        {
+          "date": "2024-12-21T14:30:00.000Z",
+          "timestamp": 1703169000000
+        }
+      ]
     }
   ]
 }
@@ -133,7 +145,15 @@ Skills automatically move to the "completed" section when progress reaches 100%.
 
 ### Smart Icon System
 
-Skills get contextual icons based on their names:
+Skills get contextual icons based on their categories:
+
+- Sport: 💪 Dumbbell icon (fitness-center)
+- Study: 📚 School icon
+- Work: 💼 Work icon
+- Self-improvement: 📈 Trending up icon
+- Games: 🎮 Sports esports icon
+
+Fallback icons for skills without categories:
 
 - Code-related: 💻 Terminal icon
 - Design: 🎨 Palette icon
@@ -147,7 +167,9 @@ Skills get contextual icons based on their names:
 
 - Each completed session increments the session counter
 - Last session date is automatically recorded
+- Complete session history is stored with timestamps
 - Sessions can be paused, resumed, or stopped mid-training
+- 30-day activity recap shows visual history at a glance
 
 ## Customization
 
@@ -186,11 +208,12 @@ Potential features for future versions:
 
 - 📈 Advanced analytics and charts
 - 🔔 Session reminders and notifications
-- 🏆 Achievement badges
+- 🏆 Achievement badges and streaks
 - 📝 Session notes and reflections
 - 📱 Cloud sync across devices
 - 🎨 Custom themes
-- 📊 Weekly/monthly progress reports
+- 📊 Detailed statistics and insights
+- 🗓️ Custom date range for activity recap
 
 ## License
 

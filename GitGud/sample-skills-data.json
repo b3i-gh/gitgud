@@ -1,0 +1,342 @@
+{
+  "version": "1.0",
+  "exportDate": "2026-01-05T12:00:00.000Z",
+  "skills": [
+    {
+      "id": "1704451200000",
+      "name": "Learn React Native",
+      "sessionDuration": 25,
+      "requiredSessions": 30,
+      "category": "study",
+      "completedSessions": 8,
+      "createdDate": "2025-12-20T10:00:00.000Z",
+      "lastSessionDate": "2026-01-04T14:30:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2025-12-30T09:00:00.000Z",
+          "timestamp": 1735549200000
+        },
+        {
+          "date": "2026-01-01T10:00:00.000Z",
+          "timestamp": 1735725600000
+        },
+        {
+          "date": "2026-01-01T15:30:00.000Z",
+          "timestamp": 1735745400000
+        },
+        {
+          "date": "2026-01-02T09:15:00.000Z",
+          "timestamp": 1735811700000
+        },
+        {
+          "date": "2026-01-03T11:00:00.000Z",
+          "timestamp": 1735905600000
+        },
+        {
+          "date": "2026-01-03T16:45:00.000Z",
+          "timestamp": 1735926300000
+        },
+        {
+          "date": "2026-01-04T08:00:00.000Z",
+          "timestamp": 1735977600000
+        },
+        {
+          "date": "2026-01-04T14:30:00.000Z",
+          "timestamp": 1736001000000
+        }
+      ]
+    },
+    {
+      "id": "1704451300000",
+      "name": "Morning Workout",
+      "sessionDuration": 30,
+      "requiredSessions": 50,
+      "category": "sport",
+      "completedSessions": 12,
+      "createdDate": "2025-12-15T06:00:00.000Z",
+      "lastSessionDate": "2026-01-05T07:00:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2025-12-30T07:00:00.000Z",
+          "timestamp": 1735542000000
+        },
+        {
+          "date": "2025-12-31T07:15:00.000Z",
+          "timestamp": 1735629300000
+        },
+        {
+          "date": "2026-01-01T07:30:00.000Z",
+          "timestamp": 1735716600000
+        },
+        {
+          "date": "2026-01-02T07:00:00.000Z",
+          "timestamp": 1735801200000
+        },
+        {
+          "date": "2026-01-02T18:00:00.000Z",
+          "timestamp": 1735840800000
+        },
+        {
+          "date": "2026-01-03T07:15:00.000Z",
+          "timestamp": 1735888500000
+        },
+        {
+          "date": "2026-01-04T07:00:00.000Z",
+          "timestamp": 1735974000000
+        },
+        {
+          "date": "2026-01-04T19:00:00.000Z",
+          "timestamp": 1736017200000
+        },
+        {
+          "date": "2026-01-05T07:00:00.000Z",
+          "timestamp": 1736060400000
+        },
+        {
+          "date": "2026-01-05T07:00:00.000Z",
+          "timestamp": 1736060400000
+        },
+        {
+          "date": "2026-01-05T07:00:00.000Z",
+          "timestamp": 1736060400000
+        },
+        {
+          "date": "2026-01-05T07:00:00.000Z",
+          "timestamp": 1736060400000
+        }
+      ]
+    },
+    {
+      "id": "1704451400000",
+      "name": "Guitar Practice",
+      "sessionDuration": 20,
+      "requiredSessions": 100,
+      "category": "self-improvement",
+      "completedSessions": 6,
+      "createdDate": "2025-12-28T18:00:00.000Z",
+      "lastSessionDate": "2026-01-04T20:00:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2025-12-31T19:00:00.000Z",
+          "timestamp": 1735671600000
+        },
+        {
+          "date": "2026-01-01T20:00:00.000Z",
+          "timestamp": 1735761600000
+        },
+        {
+          "date": "2026-01-02T19:30:00.000Z",
+          "timestamp": 1735846200000
+        },
+        {
+          "date": "2026-01-03T20:15:00.000Z",
+          "timestamp": 1735935300000
+        },
+        {
+          "date": "2026-01-04T19:00:00.000Z",
+          "timestamp": 1736017200000
+        },
+        {
+          "date": "2026-01-04T20:00:00.000Z",
+          "timestamp": 1736020800000
+        }
+      ]
+    },
+    {
+      "id": "1704451500000",
+      "name": "Side Project Development",
+      "sessionDuration": 45,
+      "requiredSessions": 40,
+      "category": "work",
+      "completedSessions": 5,
+      "createdDate": "2025-12-22T12:00:00.000Z",
+      "lastSessionDate": "2026-01-03T22:00:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2026-01-01T21:00:00.000Z",
+          "timestamp": 1735765200000
+        },
+        {
+          "date": "2026-01-02T20:30:00.000Z",
+          "timestamp": 1735849800000
+        },
+        {
+          "date": "2026-01-02T22:00:00.000Z",
+          "timestamp": 1735855200000
+        },
+        {
+          "date": "2026-01-03T21:00:00.000Z",
+          "timestamp": 1735938000000
+        },
+        {
+          "date": "2026-01-03T22:00:00.000Z",
+          "timestamp": 1735941600000
+        }
+      ]
+    },
+    {
+      "id": "1704451600000",
+      "name": "Chess Tactics",
+      "sessionDuration": 15,
+      "requiredSessions": 20,
+      "category": "games",
+      "completedSessions": 10,
+      "createdDate": "2026-01-01T08:00:00.000Z",
+      "lastSessionDate": "2026-01-05T12:00:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2026-01-01T12:00:00.000Z",
+          "timestamp": 1735732800000
+        },
+        {
+          "date": "2026-01-01T17:00:00.000Z",
+          "timestamp": 1735750800000
+        },
+        {
+          "date": "2026-01-02T12:30:00.000Z",
+          "timestamp": 1735820400000
+        },
+        {
+          "date": "2026-01-02T18:30:00.000Z",
+          "timestamp": 1735842600000
+        },
+        {
+          "date": "2026-01-03T13:00:00.000Z",
+          "timestamp": 1735909200000
+        },
+        {
+          "date": "2026-01-03T19:00:00.000Z",
+          "timestamp": 1735930800000
+        },
+        {
+          "date": "2026-01-04T12:00:00.000Z",
+          "timestamp": 1735992000000
+        },
+        {
+          "date": "2026-01-04T18:00:00.000Z",
+          "timestamp": 1736013600000
+        },
+        {
+          "date": "2026-01-05T11:00:00.000Z",
+          "timestamp": 1736074800000
+        },
+        {
+          "date": "2026-01-05T12:00:00.000Z",
+          "timestamp": 1736078400000
+        }
+      ]
+    },
+    {
+      "id": "1704451700000",
+      "name": "Spanish Learning",
+      "sessionDuration": 20,
+      "requiredSessions": 60,
+      "category": "study",
+      "completedSessions": 4,
+      "createdDate": "2025-12-18T15:00:00.000Z",
+      "lastSessionDate": "2026-01-04T16:00:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2026-01-02T16:00:00.000Z",
+          "timestamp": 1735833600000
+        },
+        {
+          "date": "2026-01-03T15:30:00.000Z",
+          "timestamp": 1735918200000
+        },
+        {
+          "date": "2026-01-04T16:00:00.000Z",
+          "timestamp": 1736006400000
+        },
+        {
+          "date": "2026-01-04T17:00:00.000Z",
+          "timestamp": 1736010000000
+        }
+      ]
+    },
+    {
+      "id": "1704451800000",
+      "name": "Reading Books",
+      "sessionDuration": 30,
+      "requiredSessions": 25,
+      "category": "self-improvement",
+      "completedSessions": 3,
+      "createdDate": "2025-12-25T09:00:00.000Z",
+      "lastSessionDate": "2026-01-01T22:00:00.000Z",
+      "completed": false,
+      "sessionHistory": [
+        {
+          "date": "2025-12-31T22:00:00.000Z",
+          "timestamp": 1735682400000
+        },
+        {
+          "date": "2026-01-01T21:30:00.000Z",
+          "timestamp": 1735767000000
+        },
+        {
+          "date": "2026-01-01T22:00:00.000Z",
+          "timestamp": 1735768800000
+        }
+      ]
+    },
+    {
+      "id": "1704451900000",
+      "name": "Python Mastery",
+      "sessionDuration": 25,
+      "requiredSessions": 10,
+      "category": "study",
+      "completedSessions": 10,
+      "createdDate": "2025-12-10T10:00:00.000Z",
+      "lastSessionDate": "2025-12-31T10:00:00.000Z",
+      "completed": true,
+      "sessionHistory": [
+        {
+          "date": "2025-12-20T10:00:00.000Z",
+          "timestamp": 1734688800000
+        },
+        {
+          "date": "2025-12-21T10:00:00.000Z",
+          "timestamp": 1734775200000
+        },
+        {
+          "date": "2025-12-22T10:00:00.000Z",
+          "timestamp": 1734861600000
+        },
+        {
+          "date": "2025-12-23T10:00:00.000Z",
+          "timestamp": 1734948000000
+        },
+        {
+          "date": "2025-12-24T10:00:00.000Z",
+          "timestamp": 1735034400000
+        },
+        {
+          "date": "2025-12-26T10:00:00.000Z",
+          "timestamp": 1735207200000
+        },
+        {
+          "date": "2025-12-27T10:00:00.000Z",
+          "timestamp": 1735293600000
+        },
+        {
+          "date": "2025-12-28T10:00:00.000Z",
+          "timestamp": 1735380000000
+        },
+        {
+          "date": "2025-12-30T10:00:00.000Z",
+          "timestamp": 1735552800000
+        },
+        {
+          "date": "2025-12-31T10:00:00.000Z",
+          "timestamp": 1735639200000
+        }
+      ]
+    }
+  ]
+}

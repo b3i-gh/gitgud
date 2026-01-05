@@ -2,6 +2,57 @@
 
 All notable changes to GitGud will be documented in this file.
 
+## [1.3.0] - 2026-01-05
+
+### Added
+
+- **Monthly Activity Recap**: Visual calendar showing session activity for the last 30 days
+- **Session History Tracking**: Complete history of all completed sessions with timestamps
+- **Activity Visualization**: GitHub-style activity grid with colored squares for each session
+- **Category-based Icons**: Each session square shows the skill's category icon and color
+- **Sample Data File**: Added sample-skills-data.json for testing import functionality
+
+### Changed
+
+- **Compact Skill Cards**: Reduced vertical padding and margins for more efficient space usage
+- **Improved Card Layout**: Session count and progress bar now displayed on the same line
+- **Removed Redundant Text**: Removed "Completed" text badge from skill cards
+- **Sport Icon Updated**: Changed from football to dumbbell (fitness-center) icon
+- **Enhanced Data Model**: Skills now store complete session history array with dates and timestamps
+
+### Technical Details
+
+- Created MonthlyRecap component with horizontal scrolling for 30-day view
+- Session history stored as array of objects: `{ date: ISO string, timestamp: number }`
+- Backward compatible with existing skill data (sessionHistory defaults to empty array)
+- Optimized column width and font sizes for 30-day display
+- Export format updated to version 1.3
+
+## [1.2.2] - 2025-12-30
+
+### Added
+
+- **Session Notes Feature**: Add textual notes during practice sessions
+- **Note Input in Timer**: Text field to write notes while session is in progress
+- **Session Completion Note Prompt**: Alert with note input after session ends
+- **Notes History Display**: View all session notes with timestamps in skill detail screen
+- **Notes Storage**: Notes saved with session datetime as key in skill data structure
+- **Notes in Data Schema**: Updated skill schema to include notes object
+
+### Changed
+
+- Timer component now accepts and passes session notes to completion handler
+- SkillContext `completeSession` method updated to accept and store notes
+- Session completion flow includes note editing capability
+- Skill detail screen displays chronological list of session notes
+
+### Technical Details
+
+- Notes stored as key-value pairs (ISO datetime → note text)
+- Notes displayed in reverse chronological order
+- Alert.prompt used for post-session note input
+- MultiLine text input in Timer component for note taking
+
 ## [1.2.0] - 2025-12-30
 
 ### Added

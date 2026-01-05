@@ -45,6 +45,7 @@ export const SkillProvider = ({ children }) => {
       createdDate: new Date().toISOString(),
       lastSessionDate: null,
       completed: false,
+      sessionHistory: [], // Array of { date: ISO string, timestamp: number }
     };
     const newSkills = [...skills, newSkill];
     saveSkills(newSkills);
@@ -62,10 +63,20 @@ export const SkillProvider = ({ children }) => {
     if (skill) {
       const newCompletedSessions = skill.completedSessions + 1;
       const isCompleted = newCompletedSessions >= skill.requiredSessions;
+      const now = new Date();
+      const sessionHistory = skill.sessionHistory || [];
+
       updateSkill(skillId, {
         completedSessions: newCompletedSessions,
-        lastSessionDate: new Date().toISOString(),
+        lastSessionDate: now.toISOString(),
         completed: isCompleted,
+        sessionHistory: [
+          ...sessionHistory,
+          {
+            date: now.toISOString(),
+            timestamp: now.getTime(),
+          },
+        ],
       });
     }
   };

@@ -50,7 +50,7 @@ export default function SkillCard({ skill, onPress, isCompleted, onDelete }) {
 
   const getIconForSkill = () => {
     const categoryIconMap = {
-      sport: "sports-football",
+      sport: "fitness-center",
       study: "school",
       work: "work",
       "self-improvement": "trending-up",
@@ -120,29 +120,19 @@ export default function SkillCard({ skill, onPress, isCompleted, onDelete }) {
                 {skill.completedSessions}/{skill.requiredSessions}
               </Text>
             </View>
-          </View>
-
-          {/* Progress Bar */}
-          <View style={styles.progressContainer}>
-            <View style={styles.progressBarBackground}>
-              <View
-                style={[
-                  styles.progressBarFill,
-                  { width: `${progress}%` },
-                  isCompleted && styles.completedProgressBar,
-                ]}
-              />
+            <View style={styles.progressContainer}>
+              <View style={styles.progressBarBackground}>
+                <View
+                  style={[
+                    styles.progressBarFill,
+                    { width: `${progress}%` },
+                    isCompleted && styles.completedProgressBar,
+                  ]}
+                />
+              </View>
+              <Text style={styles.progressText}>{Math.round(progress)}%</Text>
             </View>
-            <Text style={styles.progressText}>{Math.round(progress)}%</Text>
           </View>
-
-          {/* Completed Badge */}
-          {isCompleted && (
-            <View style={styles.completedBadge}>
-              <MaterialIcons name="check-circle" size={16} color="#27ae60" />
-              <Text style={styles.completedText}>Completed</Text>
-            </View>
-          )}
         </View>
       </TouchableOpacity>
     </View>
@@ -153,7 +143,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: "#fff",
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     marginBottom: 12,
     elevation: 3,
     shadowColor: "#000",
@@ -167,7 +157,7 @@ const styles = StyleSheet.create({
     borderLeftColor: "#27ae60",
   },
   cardContent: {
-    gap: 12,
+    gap: 8,
   },
   titleSection: {
     flexDirection: "row",
@@ -197,7 +187,8 @@ const styles = StyleSheet.create({
   },
   statsSection: {
     flexDirection: "row",
-    gap: 8,
+    alignItems: "center",
+    gap: 12,
   },
   sessionBadge: {
     flexDirection: "row",
@@ -214,10 +205,13 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   progressContainer: {
-    gap: 6,
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
   },
   progressBarBackground: {
-    width: "100%",
+    flex: 1,
     height: 8,
     backgroundColor: "#D5F4E6",
     borderRadius: 4,
@@ -234,16 +228,6 @@ const styles = StyleSheet.create({
   progressText: {
     fontSize: 12,
     color: "#7f8c8d",
-    textAlign: "right",
-  },
-  completedBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  completedText: {
-    fontSize: 12,
-    color: "#27ae60",
-    fontWeight: "600",
+    minWidth: 35,
   },
 });
