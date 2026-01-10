@@ -1,8 +1,17 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 
 export default function MonthlyRecap({ skills }) {
+  const scrollViewRef = useRef(null);
+
+  // Scroll to end on mount
+  useEffect(() => {
+    setTimeout(() => {
+      scrollViewRef.current?.scrollToEnd({ animated: false });
+    }, 100);
+  }, []);
+
   // Get last 30 days
   const getLast30Days = () => {
     const days = [];
@@ -85,7 +94,11 @@ export default function MonthlyRecap({ skills }) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Last 30 Days</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <ScrollView
+        ref={scrollViewRef}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+      >
         <View style={styles.grid}>
           {days.map((day, index) => {
             const sessions = getSessionsForDay(day.date);

@@ -2,6 +2,19 @@
 
 All notable changes to GitGud will be documented in this file.
 
+## [1.3.1] - 2026-01-10
+
+### Changed
+
+- **Monthly Recap Auto-Scroll**: Monthly recap now automatically scrolls to show recent days (today and last week) on app open
+- **Improved User Experience**: No more manual scrolling needed to see current activity
+
+### Technical Details
+
+- Added useRef and useEffect to MonthlyRecap component for automatic scroll positioning
+- ScrollView now scrolls to end on mount with smooth timing
+- Scroll position calculated after component render for accurate positioning
+
 ## [1.3.0] - 2026-01-05
 
 ### Added

@@ -1,5 +1,7 @@
 # GitGud - Skill Tracker App
 
+**Version 1.3.1**
+
 A React Native mobile app built with Expo for tracking your skill development journey. Master new skills by breaking them into manageable sessions and monitoring your progress.
 
 ## Features
