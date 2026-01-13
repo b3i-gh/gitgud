@@ -47,6 +47,14 @@ export default function SkillCard({ skill, onPress, isCompleted, onDelete }) {
     day: "numeric",
     year: "numeric",
   });
+  const lastSessionDate = new Date(skill.lastSessionDate).toLocaleDateString(
+    "en-US",
+    {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }
+  );
 
   const getIconForSkill = () => {
     const categoryIconMap = {
@@ -108,7 +116,9 @@ export default function SkillCard({ skill, onPress, isCompleted, onDelete }) {
               <Text style={styles.skillName} numberOfLines={1}>
                 {skill.name}
               </Text>
-              <Text style={styles.createdDate}>{createdDate}</Text>
+              <Text style={styles.createdDate}>
+                Created: {createdDate} / Last: {lastSessionDate}
+              </Text>
             </View>
           </View>
 

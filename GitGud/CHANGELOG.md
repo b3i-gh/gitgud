@@ -2,6 +2,12 @@
 
 All notable changes to GitGud will be documented in this file.
 
+## [1.3.2] - 2026-01-13
+
+### Added
+
+- Added "Last Session Date" to skill cards in home screen
+
 ## [1.3.1] - 2026-01-10
 
 ### Changed
